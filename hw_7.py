@@ -34,12 +34,27 @@ def read_file(file_path):
                 ing_list.append(ingredient_dict)
             cook_book[dish] = ing_list
             file_recipes.readline()
-    return pprint.pprint(cook_book)
+    return cook_book
+   
 
+def get_shop_list_by_dishes(dishes, person_count):
+    cook_book = read_file(file_path)
+    shop_list = {}
+    for dish in dishes:
+        if dish not in cook_book:
+            continue
+        for ingredients in cook_book[dish]:
+            ing = ingredients['ingredient_name']
+            if ing in shop_list:
+                shop_list[ing]['quantity'] += int(ingredients['quantity']) * person_count
+            else:
+                shop_list[ing] = {'measure': ingredients['measure'], 'quantity': int(ingredients['quantity']) * person_count}
+    return print(shop_list)
         
+   
 file_path = '/folder/OOP/recipes.txt'   
-         
-read_file(file_path)
+
+get_shop_list_by_dishes(['Омлет', 'Фахитос'], 3)
 
             
             
