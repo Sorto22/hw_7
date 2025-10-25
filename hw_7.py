@@ -52,7 +52,7 @@ def get_shop_list_by_dishes(dishes, person_count):
     return print(shop_list)
         
    
-file_path = '/folder/OOP/recipes.txt'   
+file_path = '/folder/OOP/recipes.txt'
 
 get_shop_list_by_dishes(['Омлет', 'Фахитос'], 3)
 
